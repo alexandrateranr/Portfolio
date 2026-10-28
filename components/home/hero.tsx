@@ -7,12 +7,12 @@ import Button, { ButtonTypes } from "../common/button";
 
 const HERO_STYLES = {
   SECTION:
-    "w-full flex items-center justify-center py-8 section-container min-h-screen relative mb-24",
-  CONTENT: "font-medium flex flex-col items-center text-center select-none",
-  SOCIAL_LINK: "link hover:opacity-80 duration-300 md:mr-4 mr-2",
+    "w-full flex items-center justify-center py-8 section-container min-h-screen relative mb-16",
+  CONTENT: "flex flex-col items-center text-center select-none max-w-4xl",
+  SOCIAL_LINK: "link hover:opacity-100 duration-300 md:mr-5 mr-3 social-icon",
   BG_WRAPPER:
     "absolute hero-bg right-0 md:bottom-0 bottom-8 -z-1 md:w-3/4 w-full scale-125 sm:scale-100 flex items-end",
-  TYPED_SPAN: "text-3xl sm:text-4xl md:text-5xl seq",
+  TYPED_SPAN: "text-xl sm:text-2xl md:text-3xl font-light seq",
 };
 
 const HeroSection = React.memo(() => {
@@ -71,17 +71,18 @@ const HeroSection = React.memo(() => {
 
   const renderHeroContent = (): React.ReactNode => (
     <div className={HERO_STYLES.CONTENT}>
-      <div className="md:mb-4 mb-2">
-        <h2 className="text-6xl seq text-shimmer">Hello 👋🏻</h2>
-        <h1 className="text-5xl seq text-shimmer">I am Alexandra Teran</h1>
-      </div>
-      <p className="mb-4">
+      <p className="section-title-sm seq mb-8">UX / UI & Full Stack</p>
+      <h1 className="font-display text-6xl sm:text-7xl md:text-8xl font-medium seq tracking-tight leading-none">
+        Alexandra Teran
+      </h1>
+      <div className="w-12 h-px seq my-8" style={{ backgroundColor: "var(--accent)" }} />
+      <p className="mb-10">
         <span className={HERO_STYLES.TYPED_SPAN} ref={typedSpanElement}></span>
       </p>
-      <div className="flex seq mb-5">{renderSocialLinks()}</div>
+      <div className="flex seq mb-10">{renderSocialLinks()}</div>
       <div className="flex seq">
         <Button
-          classes="mr-3 hover-glow"
+          classes="mr-3"
           type={ButtonTypes.OUTLINE}
           name="Resume"
           otherProps={{
@@ -91,7 +92,7 @@ const HeroSection = React.memo(() => {
           href="/Resume6.0.pdf"
         ></Button>
         <Button
-          classes="ml-3 hover-glow"
+          classes="ml-3"
           type={ButtonTypes.PRIMARY}
           name="Let's Talk"
           href={`mailto:${EMAIL}`}
@@ -113,16 +114,6 @@ const HeroSection = React.memo(() => {
       ref={targetSection}
       style={{ opacity: 0 }}
     >
-      {/* Floating background elements */}
-      <div className="absolute top-20 left-10 w-3 h-3 bg-blue-400 rounded-full opacity-30 floating-element"></div>
-      <div className="absolute top-40 right-20 w-4 h-4 bg-purple-400 rounded-full opacity-25 floating-element" style={{ animationDelay: '2s' }}></div>
-      <div className="absolute bottom-40 left-20 w-2 h-2 bg-cyan-400 rounded-full opacity-20 floating-element" style={{ animationDelay: '4s' }}></div>
-      <div className="absolute top-60 right-40 w-3 h-3 bg-indigo-400 rounded-full opacity-30 floating-element" style={{ animationDelay: '1s' }}></div>
-      <div className="absolute bottom-60 right-10 w-2 h-2 bg-pink-400 rounded-full opacity-25 floating-element" style={{ animationDelay: '3s' }}></div>
-      
-      {/* Background particles */}
-      <div className="bg-particles"></div>
-      
       {renderHeroContent()}
     </section>
   );

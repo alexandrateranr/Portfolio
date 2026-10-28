@@ -14,8 +14,8 @@ import { gsap, Linear } from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 import { IDesktop, isSmallScreen } from "pages";
 
-const svgColor = "#9CA3AF";
-const animColor = "#FCD34D";
+const svgColor = "#D6D1C7";
+const animColor = "#9A7B4F";
 const separation = 450;
 const strokeWidth = 2;
 const leftBranchX = 13;
@@ -51,7 +51,7 @@ const TimelineSection = ({ isDesktop }: IDesktop) => {
   
 
   const getDotString = (x: number, y: number) => {
-    return `<rect class='dot' width=${dotSize} height=${dotSize} fill='#111827' x=${
+    return `<rect class='dot' width=${dotSize} height=${dotSize} fill='#1F1E1C' x=${
       x - dotSize / 2
     } y=${
       y - dotSize / 2
@@ -63,7 +63,7 @@ const TimelineSection = ({ isDesktop }: IDesktop) => {
     y: number,
     isDiverged: boolean
   ) => {
-    const { title, subtitle, size, image } = timelineNode;
+    const { title, subtitle, size, image, imageClassName } = timelineNode;
 
     const offset = isDiverged ? rightBranchX : 10;
     const foreignObjectX = dotSize / 2 + 10 + offset;
@@ -71,11 +71,12 @@ const TimelineSection = ({ isDesktop }: IDesktop) => {
     const foreignObjectWidth = svgWidth - (dotSize / 2 + 10 + offset);
 
     const titleSizeClass = size === ItemSize.LARGE ? "text-6xl" : "text-2xl";
+    const logoClasses = ["h-8", "mb-2", imageClassName].filter(Boolean).join(" ");
     const logoString = image
-      ? `<img src='${image}' class='h-8 mb-2' loading='lazy' width='100' height='32' alt='${String(image).replace(/'/g, "&#39;")}' title='${String(image).replace(/'/g, "&#39;")}' />`
+      ? `<img src='${image}' class='${logoClasses}' loading='lazy' width='100' height='32' alt='${String(image).replace(/'/g, "&#39;")}' title='${String(image).replace(/'/g, "&#39;")}' />`
       : "";
     const subtitleString = subtitle
-      ? `<p class='text-xl mt-2 text-gray-200 font-medium tracking-wide'>${subtitle.replace(/'/g, "&#39;")}</p>`
+      ? `<p class='text-xl mt-2 font-medium tracking-wide' style='color: var(--text)'>${subtitle.replace(/'/g, "&#39;")}</p>`
       : "";
 
     return `<foreignObject x=${foreignObjectX} y=${foreignObjectY} width=${foreignObjectWidth} 
@@ -417,7 +418,7 @@ const TimelineSection = ({ isDesktop }: IDesktop) => {
   const renderSectionTitle = (): React.ReactNode => (
     <div className="flex flex-col">
       <p className="section-title-sm seq">MILESTONES</p>
-      <h1 className="section-heading seq mt-2 text-shimmer">Timeline</h1>
+      <h1 className="section-heading seq mt-2">Experience</h1>
     
     </div>
   );

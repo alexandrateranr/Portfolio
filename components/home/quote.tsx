@@ -41,7 +41,7 @@ const QuoteSection = () => {
     <div className="tall:py-60 py-72 section-container">
       <h1
         ref={quoteRef}
-        className={`font-medium text-4xl md:text-5xl text-center ${
+        className={`font-display font-medium text-4xl md:text-6xl text-center tracking-tight leading-tight ${
           willChange ? "will-change-opacity" : ""
         }`}
       >

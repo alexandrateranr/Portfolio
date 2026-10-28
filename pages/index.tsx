@@ -66,7 +66,7 @@ export default function Home() {
   }, [debouncedDimensionCalculator]);
 
   const renderBackdrop = (): React.ReactNode => (
-    <div className="fixed top-0 left-0 h-screen w-screen bg-black/40 -z-1"></div>
+    <div className="fixed top-0 left-0 h-screen w-screen -z-1" style={{ backgroundColor: "var(--bg)" }}></div>
   );
 
   return (

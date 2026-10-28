@@ -56,7 +56,7 @@ const ProjectTile = ({
 
   const renderDescription = (description: string): React.ReactNode => (
     <h2
-      className="text-lg z-10 tracking-wide font-medium"
+      className="text-lg z-10 tracking-wide font-light text-white"
       style={{ transform: "translateZ(0.8rem)" }}
     >
       {description}
@@ -65,7 +65,7 @@ const ProjectTile = ({
 
   const renderProjectName = (name: string): React.ReactNode => (
     <h1
-      className="text-2xl sm:text-3xl z-10 pl-2"
+      className="text-2xl sm:text-3xl z-10 pl-2 font-display font-medium text-white"
       style={{ transform: "translateZ(3rem)" }}
     >
       {name}
@@ -110,7 +110,7 @@ const ProjectTile = ({
       href={project.url}
       target="_blank"
       rel="noreferrer"
-      className="link overflow-hidden rounded-3xl snap-start project-tile-enhanced"
+      className="link overflow-hidden rounded-2xl snap-start project-tile-enhanced"
       style={{
         maxWidth: animationEnabled
           ? "calc(100vw - 2rem)"
@@ -123,7 +123,7 @@ const ProjectTile = ({
         ref={projectCard}
         className={`
           ${styles.ProjectTile}
-           rounded-3xl relative p-6 flex-col flex justify-between max-w-full
+           rounded-2xl relative p-6 flex-col flex justify-between max-w-full
         `}
         style={{
           background: `linear-gradient(90deg, ${stop1} 0%, ${stop2} 100%)`,

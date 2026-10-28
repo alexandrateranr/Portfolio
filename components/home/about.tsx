@@ -58,14 +58,13 @@ const AboutSection = () => {
   }, [quoteRef, targetSection]);
 
   const renderQuotes = (): React.ReactNode => (
-    <h1 ref={quoteRef} className="font-medium text-3xl sm:text-4xl md:text-6xl">
+    <h1 ref={quoteRef} className="font-display font-medium text-3xl sm:text-5xl md:text-6xl tracking-tight leading-tight">
       <span
         className={`about-1 leading-tight ${
           willChange ? "will-change-opacity" : ""
         }`}
       >
-        I am a Full Stack Developer with a strong foundation in both frontend and
-        backend technologies, focused on building efficient and maintainable web applications.{" "}
+        I am a Product Designer specializing in UX/UI and design systems, leveraging my Computer Science background to bridge the gap between design and front-end execution.{" "}
       </span>
       
     </h1>

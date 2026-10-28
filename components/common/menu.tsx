@@ -21,12 +21,12 @@ const Menu = ({
           >
             {MENULINKS.map((el) => (
               <li
-                className="p-0 m-6 text-2xl block"
+                className="p-0 m-8 text-2xl block"
                 key={el.name}
                 role="menuitem"
               >
                 <a
-                  className="link relative inline font-bold text-5xl duration-300 hover:no-underline"
+                  className="link relative inline font-display font-medium text-5xl md:text-6xl duration-300 hover:no-underline tracking-tight"
                   href={`#${el.ref}`}
                   onClick={setmenuVisible.bind(null, false)}
                 >

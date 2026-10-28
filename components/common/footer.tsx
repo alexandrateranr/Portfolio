@@ -11,7 +11,7 @@ const Footer = () => {
         <a
           href={SOCIAL_LINKS[el]}
           key={el}
-          className="link hover:opacity-80 duration-300 md:px-2 px-1"
+          className="link social-icon-light hover:opacity-100 duration-300 md:px-2 px-1"
           rel="noreferrer"
           target="_blank"
         >
@@ -22,8 +22,11 @@ const Footer = () => {
 
   const renderFooterContent = (): React.ReactNode => (
     <>
-      <h1 className="font-medium text-3xl md:text-4xl text-center">
-        Connect!
+      <p className="section-title-sm mb-4" style={{ color: "#c4ae8a" }}>
+        Contact
+      </p>
+      <h1 className="font-display font-medium text-4xl md:text-6xl text-center tracking-tight" style={{ color: "#fbfaf7" }}>
+        Let&apos;s connect
       </h1>
       <div className="flex mt-8">{renderSocialIcons()}</div>
       <div className="flex mt-8">

@@ -25,7 +25,7 @@ const Button = ({
   otherProps?: Record<string, string>;
 }) => {
   const buttonClasses =
-    "py-2 px-7 font-medium rounded text-base md:text-xl tracking-wide link duration-300 flex items-center";
+    "py-2.5 px-8 font-medium rounded-full text-sm md:text-base tracking-[0.18em] uppercase link duration-300 flex items-center";
 
   return (
     <a

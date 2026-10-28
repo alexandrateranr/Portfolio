@@ -6,7 +6,7 @@ import { gsap, Linear } from "gsap";
 import { IDesktop, isSmallScreen } from "pages";
 
 const CURSOR_STYLES = {
-  CURSOR: "fixed hidden bg-white w-4 h-4 select-none pointer-events-none z-50",
+  CURSOR: "fixed hidden w-4 h-4 select-none pointer-events-none z-50",
   FOLLOWER: "fixed hidden h-8 w-8 select-none pointer-events-none z-50",
 };
 

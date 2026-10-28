@@ -1,5 +1,4 @@
-
-
+ 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -25,40 +24,24 @@
 }
 
 body {
-  background-color: #000000;
-  @apply text-gray-100 overflow-x-hidden;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "Outfit", "Google Sans", sans-serif;
+  letter-spacing: 0.01em;
+  @apply overflow-x-hidden;
   cursor: none;
   position: relative;
-  
-  &::before {
-    content: '';
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-image: 
-      radial-gradient(circle at 25% 25%, #0ea5e9 2px, transparent 2px),
-      radial-gradient(circle at 75% 75%, #38bdf8 2px, transparent 2px);
-    background-size: 60px 60px;
-    opacity: 0.1;
-    animation: float 25s ease-in-out infinite;
-    pointer-events: none;
-    z-index: -1;
-  }
-  
+
   &::after {
-    content: '';
+    content: "";
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background: 
-      radial-gradient(ellipse at 20% 80%, rgba(59, 130, 246, 0.05) 0%, transparent 50%),
-      radial-gradient(ellipse at 80% 20%, rgba(139, 92, 246, 0.05) 0%, transparent 50%),
-      radial-gradient(ellipse at 40% 40%, rgba(14, 165, 233, 0.03) 0%, transparent 50%);
-    animation: gradientShift 20s ease infinite;
+    background:
+      radial-gradient(ellipse at 12% 8%, rgba(176, 148, 110, 0.07) 0%, transparent 42%),
+      radial-gradient(ellipse at 88% 92%, rgba(44, 44, 44, 0.035) 0%, transparent 46%);
     pointer-events: none;
     z-index: -1;
   }
@@ -127,17 +110,27 @@ html {
 }
 
 :root {
-  color-scheme: dark;
+  --bg: #fbfaf7;
+  --heading: #1f1e1c;
+  --text: #6b6762;
+  --primary: #1f1e1c;
+  --accent: #9a7b4f;
+  --accent-light: #c4ae8a;
+  --muted: #9a958e;
+  --glow: rgba(154, 123, 79, 0.16);
+  --surface: #ffffff;
+  --border: #e8e4dc;
+  color-scheme: light;
 }
 
 ::-moz-selection {
-  color: white;
-  background: #0ea5e9;
+  color: #fbfaf7;
+  background: var(--heading);
 }
 
 ::selection {
-  color: white;
-  background: #0ea5e9;
+  color: #fbfaf7;
+  background: var(--heading);
 }
 
 .section-container {
@@ -149,7 +142,8 @@ a {
 }
 
 .typed-cursor {
-  font-size: 2rem;
+  font-size: 1.25rem;
+  color: var(--accent);
 }
 
 .outer-menu {
@@ -164,10 +158,10 @@ a {
         &:after {
           top: 0;
           transform: rotate(90deg);
-          opacity: 0;
+          background: var(--heading);
+        }
         }
       }
-    }
     .menu {
       pointer-events: auto;
       visibility: visible !important;
@@ -226,9 +220,9 @@ a {
       border-radius: 50%;
       transition: all 0.4s ease;
       backface-visibility: hidden;
-      background: rgba(0, 0, 0, 0.5);
+      background: rgba(251, 250, 247, 0.94);
       @supports not (backdrop-filter: blur(1px)) {
-        background: rgba(0, 0, 0, 0.8);
+        background: #fbfaf7;
       }
 
       > div {
@@ -240,10 +234,10 @@ a {
           a {
             background: linear-gradient(
               90deg,
-              #ffffff 0%,
-              #ffffff 50%,
-              #38bdf8 51%,
-              #0ea5e9 100%
+              var(--heading) 0%,
+              var(--heading) 50%,
+              var(--accent-light) 51%,
+              var(--accent) 100%
             );
             background-size: 200% 100%;
             -webkit-background-clip: text;
@@ -268,12 +262,18 @@ a {
     transform-origin: left;
     will-change: transform;
     transform: scaleX(0);
-    @apply w-full bg-white;
+    @apply w-full;
+    background-color: var(--heading);
   }
 }
 
+h1,
+h2 {
+  color: var(--heading);
+}
+
 .text-gradient {
-  background: linear-gradient(90deg, #38bdf8 0%, #0ea5e9 100%);
+  background: linear-gradient(90deg, var(--heading) 0%, var(--accent) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -281,10 +281,10 @@ a {
 .text-strong {
   background: linear-gradient(
     90deg,
-    #ffffff 0%,
-    #ffffff 50%,
-    #38bdf8 51%,
-    #0ea5e9 100%
+    var(--heading) 0%,
+    var(--heading) 50%,
+    var(--accent-light) 51%,
+    var(--accent) 100%
   );
   background-size: 200% 100%;
   -webkit-background-clip: text;
@@ -301,33 +301,45 @@ a {
 }
 
 footer {
-  background: url("/footer-bg.svg"),
-    linear-gradient(
-      153.86deg,
-      #075985 0%,
-      #0369a1 15.69%,
-      #0284c7 48.9%,
-      #0c4a6e 95.52%
-    );
+  background: var(--heading);
+  color: #d8d4cc;
 }
 
 .section-heading {
-  @apply md:text-5xl text-4xl font-bold text-gradient w-fit;
+  @apply md:text-6xl text-5xl font-medium w-fit;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  color: var(--heading);
+  letter-spacing: -0.03em;
 }
 
 .section-title-sm {
-  @apply uppercase tracking-widest text-gray-200 text-sm;
+  @apply uppercase tracking-widest text-sm;
+  color: var(--muted);
+  font-weight: 400;
+  letter-spacing: 0.28em;
+}
+
+.social-icon {
+  filter: invert(0.32);
+  opacity: 0.85;
+  transition: opacity 0.3s ease, filter 0.3s ease;
+}
+
+.social-icon-light {
+  filter: none;
+  opacity: 0.85;
+  transition: opacity 0.3s ease;
 }
 
 // Cool animation classes
 .text-shimmer {
   background: linear-gradient(
     90deg,
-    #ffffff 0%,
-    #38bdf8 25%,
-    #0ea5e9 50%,
-    #38bdf8 75%,
-    #ffffff 100%
+    var(--text) 0%,
+    var(--accent-light) 25%,
+    var(--accent) 50%,
+    var(--accent-light) 75%,
+    var(--text) 100%
   );
   background-size: 200% 100%;
   -webkit-background-clip: text;
@@ -337,13 +349,10 @@ footer {
 }
 
 .hover-glow {
-  transition: all 0.3s ease;
-  
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+
   &:hover {
-    box-shadow: 
-      0 0 20px rgba(59, 130, 246, 0.3),
-      0 0 40px rgba(59, 130, 246, 0.2),
-      0 0 60px rgba(59, 130, 246, 0.1);
+    box-shadow: 0 12px 30px rgba(31, 30, 28, 0.08);
     transform: translateY(-2px);
   }
 }
@@ -379,11 +388,9 @@ footer {
   }
   
   &:hover {
-    transform: translateY(-8px) scale(1.02);
-    box-shadow: 
-      0 20px 40px rgba(0, 0, 0, 0.3),
-      0 0 20px rgba(59, 130, 246, 0.2);
-    
+    transform: translateY(-6px);
+    box-shadow: 0 24px 48px rgba(31, 30, 28, 0.14);
+
     &::before {
       left: 100%;
     }
@@ -400,19 +407,22 @@ footer {
   pointer-events: none;
   z-index: -1;
   
-  &::before {
+    &::before {
     content: '';
     position: absolute;
     width: 2px;
     height: 2px;
-    background: #38bdf8;
+    background: var(--accent-light);
     border-radius: 50%;
     animation: float 8s ease-in-out infinite;
     box-shadow: 
-      100px 200px 0 #0ea5e9,
-      300px 100px 0 #3b82f6,
-      500px 300px 0 #8b5cf6,
-      700px 150px 0 #06b6d4,
-      900px 250px 0 #10b981;
+      100px 200px 0 var(--accent),
+      300px 100px 0 var(--primary),
+      500px 300px 0 var(--accent-light),
+      700px 150px 0 var(--primary),
+      900px 250px 0 var(--accent);
   }
 }
+
+
+

@@ -28,7 +28,7 @@ export const MENULINKS = [
 ];
 
 export const TYPED_STRINGS = [
-  "I am a Full Stack Developer",
+  "I am a UX/UI Designer",
   "I develop modern frontend apps",
   "I design dynamic user experience",
   "I design and develop motion",
@@ -131,6 +131,8 @@ export const PROJECTS: IProject[] = [
 ];
 
 export const SKILLS = {
+  
+  userInterface: ["miro","figma", "illustrator", "photoshop", "framer", "webflow"],
   frontend: [
     "javascript",
     "react",
@@ -141,7 +143,6 @@ export const SKILLS = {
     "html",
     "css",
   ],
-  userInterface: ["figma", "illustrator", "photoshop"],
 
   other: ["git", "lightroom"],
   backend: [
@@ -170,6 +171,25 @@ export enum ItemSize {
 export const TIMELINE: Array<TimelineNodeV2> = [
   {
     type: NodeTypes.CHECKPOINT,
+    title: "2026",
+    size: ItemSize.LARGE,
+    shouldDrawLine: false,
+    alignment: Branch.LEFT,
+  },
+  {
+    type: NodeTypes.CHECKPOINT,
+    title: "UX/UI Product Designer / Frontend Developer (Current)",
+    size: ItemSize.SMALL,
+    subtitle:
+      "Designed intuitive user interfaces and scalable design system components for hospitals and major hotel chains @ UniGuest",
+      image: "/timeline/uniguestlogo.svg",
+    imageClassName: "scale-125 transform origin-left",
+    slideImage: "/timeline/logotcu.jpg",
+    shouldDrawLine: true,
+    alignment: Branch.LEFT,
+  },
+  {
+    type: NodeTypes.CHECKPOINT,
     title: "2025",
     size: ItemSize.LARGE,
     shouldDrawLine: false,
@@ -177,10 +197,10 @@ export const TIMELINE: Array<TimelineNodeV2> = [
   },
   {
     type: NodeTypes.CHECKPOINT,
-    title: "Full Stack Developer (Current)",
+    title: "UI/UX Researcher / Frontend Developer",
     size: ItemSize.SMALL,
     subtitle:
-      " @ Compania Licorera (Flor de Caña)",
+      " Conducted user research and usability evaluations for entreprise web and mobile platforms used nationwide  @ Compania Licorera (Flor de Caña)",
     image: "/timeline/logoflordecana.svg",
     slideImage: "/timeline/flordecana.jpg",
     shouldDrawLine: true,
@@ -275,6 +295,7 @@ export interface CheckpointNode {
   subtitle?: string;
   size: ItemSize;
   image?: string;
+  imageClassName?: string;
   slideImage?: string;
   shouldDrawLine: boolean;
   alignment: Branch;

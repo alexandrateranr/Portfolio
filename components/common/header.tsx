@@ -6,7 +6,7 @@ const Header = () => {
   const [menuVisible, setmenuVisible] = useState(false);
 
   return (
-    <header className="w-full fixed top-0 py-8 select-none z-50" style={{background: 'linear-gradient(to bottom, #0a0a0a, transparent)'}}>
+    <header className="w-full fixed top-0 py-6 select-none z-50 backdrop-blur-md" style={{background: 'linear-gradient(to bottom, rgba(251, 250, 247, 0.92), rgba(251, 250, 247, 0))'}}>
       <div className="flex justify-between section-container">
         <a href="#home" className="link">
           <Image
@@ -21,7 +21,7 @@ const Header = () => {
             className="hamburger w-6 h-6 flex items-center justify-center link relative"
             onClick={setmenuVisible.bind(null, !menuVisible)}
           >
-            <div className="relative flex-none w-full bg-white duration-300 flex items-center justify-center"></div>
+            <div className="relative flex-none w-full duration-300 flex items-center justify-center" style={{ backgroundColor: 'var(--text)' }}></div>
           </button>
           <Menu setmenuVisible={setmenuVisible} />
         </nav>

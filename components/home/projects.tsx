@@ -124,8 +124,8 @@ const ProjectsSection = ({ isDesktop }: IDesktop) => {
       ref={sectionTitleElementRef}
     >
       <p className="section-title-sm seq">PROJECTS</p>
-      <h1 className="section-heading seq mt-2 text-shimmer">My Works</h1>
-      <h2 className="text-2xl md:max-w-3xl w-full seq max-w-sm mt-2">
+      <h1 className="section-heading seq mt-2">Selected Work</h1>
+      <h2 className="text-lg md:text-xl md:max-w-2xl w-full seq max-w-sm mt-4 font-light leading-relaxed">
       I&apos;ve worked on full stack web applications, internal tools, and cross-functional
        IT solutions in both academic and corporate settings.
       </h2>

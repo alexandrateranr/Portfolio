@@ -45,7 +45,7 @@ const SkillsSection = () => {
   const renderSectionTitle = (): React.ReactNode => (
     <div className="flex flex-col">
       <p className="section-title-sm seq">SKILLS</p>
-      <h1 className="section-heading seq mt-2 text-shimmer">My Skills</h1>
+      <h1 className="section-heading seq mt-2">Capabilities</h1>
      
     </div>
   );
@@ -109,18 +109,18 @@ const SkillsSection = () => {
         <div className="flex flex-col skills-wrapper">
           {renderSectionTitle()}
           <div className="mt-10">
-            {renderSkillColumn("FRONTEND DEVELOPMENT", SKILLS.frontend)}
+            {renderSkillColumn("UX/UI & PRODUCT DESIGN", SKILLS.userInterface)}
           </div>
           <div className="flex flex-wrap mt-10">
             <div className="mr-6 mb-6">
               {renderSkillColumn(
-                "User Interface, User Experience Design",
-                SKILLS.userInterface
+                "FRONTEND DEVELOPMENT",
+                SKILLS.frontend
               )}
             </div>
             <div>{renderSkillColumn("Other Skills", SKILLS.other)}</div>
           </div>
-          <div>{renderSkillColumn("BACKEND", SKILLS.backend)}</div>
+          {/* <div>{renderSkillColumn("BACKEND", SKILLS.backend)}</div> */}
         </div>
       </div>
     </section>

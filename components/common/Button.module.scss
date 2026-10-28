@@ -1,28 +1,34 @@
-
 .primary {
-  @apply text-gray-900;
-
-  background: linear-gradient(90deg, #0ea5e9 0%, #38bdf8 50%, #0ea5e9 100%),
-    linear-gradient(0deg, #ffffff, #ffffff);
-  background-size: 200% 100%;
+  background: var(--heading);
+  color: #fbfaf7;
+  border: 1px solid var(--heading);
 
   &:hover {
-    background-position: 100% 0;
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fbfaf7;
   }
 }
 
 .outline {
-  @apply border-white border-2;
+  border: 1px solid var(--heading);
+  color: var(--heading);
+  background: transparent;
 
   &:hover {
-    @apply bg-white text-gray-900 opacity-90;
+    background-color: var(--heading);
+    color: #fbfaf7;
   }
 }
 
 .white {
-  @apply bg-white text-gray-900;
+  background: #fbfaf7;
+  color: var(--heading);
+  border: 1px solid #fbfaf7;
 
   &:hover {
-    @apply opacity-90;
+    background: transparent;
+    color: #fbfaf7;
+    border-color: #fbfaf7;
   }
 }
