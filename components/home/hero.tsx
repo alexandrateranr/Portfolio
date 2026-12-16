@@ -16,43 +16,54 @@ const HERO_STYLES = {
 };
 
 const HeroSection = React.memo(() => {
-  const typedSpanElement: MutableRefObject<HTMLSpanElement> = useRef(null);
-  const targetSection: MutableRefObject<HTMLDivElement> = useRef(null);
+  const typedSpanElement: MutableRefObject<HTMLSpanElement | null> = useRef(null);
+  const targetSection: MutableRefObject<HTMLDivElement | null> = useRef(null);
 
-  const initTypeAnimation = (
-    typedSpanElement: MutableRefObject<HTMLSpanElement>
-  ): Typed => {
-    return new Typed(typedSpanElement.current, {
+  const initTypeAnimation = (el: HTMLSpanElement): Typed => {
+    return new Typed(el, {
       strings: TYPED_STRINGS,
       typeSpeed: 50,
-      backSpeed: 50,
-      backDelay: 8000,
+      backSpeed: 40,
+      backDelay: 3500,
       loop: true,
     });
   };
 
-  const initRevealAnimation = (
-    targetSection: MutableRefObject<HTMLDivElement>
-  ): GSAPTimeline => {
+  const initRevealAnimation = (sectionEl: HTMLDivElement): GSAPTimeline => {
     const revealTl = gsap.timeline({ defaults: { ease: Linear.easeNone } });
     revealTl
-      .to(targetSection.current, { opacity: 1, duration: 2 })
+      .to(sectionEl, { opacity: 1, duration: 1.2 })
       .from(
-        targetSection.current.querySelectorAll(".seq"),
-        { opacity: 0, duration: 0.5, stagger: 0.5 },
-        "<"
+        sectionEl.querySelectorAll(".seq"),
+        { opacity: 0, y: 12, duration: 0.45, stagger: 0.25 },
+        "<0.1"
       );
 
     return revealTl;
   };
 
   useEffect(() => {
-    const typed = initTypeAnimation(typedSpanElement);
-    initRevealAnimation(targetSection);
+    let typed: Typed | null = null;
+    let revealTl: GSAPTimeline | null = null;
 
-    return typed.destroy;
-  }, [typedSpanElement, targetSection]);
+    if (typedSpanElement.current) {
+      typed = initTypeAnimation(typedSpanElement.current);
+    }
 
+    if (targetSection.current) {
+      revealTl = initRevealAnimation(targetSection.current);
+    }
+
+    return () => {
+      try {
+        typed?.destroy();
+      } catch {
+        // Ignore cleanup error if DOM node was already removed during route transition
+      }
+      typed = null;
+      revealTl?.kill();
+    };
+  }, []);
 
   const renderSocialLinks = (): React.ReactNode => {
     const allowed = ["linkedin", "github", "instagram"];
@@ -61,8 +72,9 @@ const HeroSection = React.memo(() => {
         href={SOCIAL_LINKS[el]}
         key={el}
         className={HERO_STYLES.SOCIAL_LINK}
-        rel="noreferrer"
+        rel="noreferrer noopener"
         target="_blank"
+        aria-label={el}
       >
         <Image src={`/social/${el}.svg`} alt={el} width={40} height={40} />
       </a>
@@ -71,36 +83,37 @@ const HeroSection = React.memo(() => {
 
   const renderHeroContent = (): React.ReactNode => (
     <div className={HERO_STYLES.CONTENT}>
-      <p className="section-title-sm seq mb-8">UX / UI & Full Stack</p>
+      <p className="section-title-sm seq mb-8">UX / UI Design & Frontend Engineering</p>
       <h1 className="font-display text-6xl sm:text-7xl md:text-8xl font-medium seq tracking-tight leading-none">
         Alexandra Teran
       </h1>
-      <div className="w-12 h-px seq my-8" style={{ backgroundColor: "var(--accent)" }} />
-      <p className="mb-10">
+      <div
+        className="w-12 h-px seq my-8"
+        style={{ backgroundColor: "var(--accent)" }}
+      />
+      <p className="mb-10 min-h-[2.25rem] sm:min-h-[2.5rem]">
         <span className={HERO_STYLES.TYPED_SPAN} ref={typedSpanElement}></span>
       </p>
       <div className="flex seq mb-10">{renderSocialLinks()}</div>
-      <div className="flex seq">
+      <div className="flex flex-wrap justify-center gap-4 seq">
         <Button
-          classes="mr-3"
           type={ButtonTypes.OUTLINE}
           name="Resume"
           otherProps={{
             target: "_blank",
-            rel: "noreferrer",
+            rel: "noreferrer noopener",
           }}
-          href="/Resume6.0.pdf"
-        ></Button>
+          href="/UXUIAlexandraTeran.pdf"
+        />
         <Button
-          classes="ml-3"
           type={ButtonTypes.PRIMARY}
           name="Let's Talk"
           href={`mailto:${EMAIL}`}
           otherProps={{
             target: "_blank",
-            rel: "noreferrer",
+            rel: "noreferrer noopener",
           }}
-        ></Button>
+        />
       </div>
     </div>
   );

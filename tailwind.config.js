@@ -1,4 +1,3 @@
-
 const colors = require("tailwindcss/colors");
 
 module.exports = {
@@ -246,28 +245,18 @@ module.exports = {
     },
     fontFamily: {
       display: [
-        "Cormorant Garamond",
-        "Georgia",
-        "ui-serif",
-        "serif",
-      ],
-      sans: [
-        "Outfit",
-        "Google Sans",
-        "ui-sans-serif",
-        "system-ui",
+        "Space Grotesk",
         "-apple-system",
         "BlinkMacSystemFont",
         '"Segoe UI"',
-        "Roboto",
-        '"Helvetica Neue"',
-        "Arial",
-        '"Noto Sans"',
         "sans-serif",
-        '"Apple Color Emoji"',
-        '"Segoe UI Emoji"',
-        '"Segoe UI Symbol"',
-        '"Noto Color Emoji"',
+      ],
+      sans: [
+        "Plus Jakarta Sans",
+        "-apple-system",
+        "BlinkMacSystemFont",
+        '"Segoe UI"',
+        "sans-serif",
       ],
       serif: [
         "ui-serif",

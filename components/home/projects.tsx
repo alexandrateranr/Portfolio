@@ -126,7 +126,7 @@ const ProjectsSection = ({ isDesktop }: IDesktop) => {
       <p className="section-title-sm seq">PROJECTS</p>
       <h1 className="section-heading seq mt-2">Selected Work</h1>
       <h2 className="text-lg md:text-xl md:max-w-2xl w-full seq max-w-sm mt-4 font-light leading-relaxed">
-      I&apos;ve worked on full stack web applications, internal tools, and cross-functional
+      I&apos;ve worked on full-stack web applications, internal tools, and cross-functional
        IT solutions in both academic and corporate settings.
       </h2>
     </div>
