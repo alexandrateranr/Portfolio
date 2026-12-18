@@ -38,7 +38,7 @@ const Footer = () => {
             target: "_blank",
             rel: "noreferrer",
           }}
-          href="/Resume6.0.pdf"
+          href="/UXUIAlexandraTeranResume.pdf"
         ></Button>
         <Button
           classes="ml-3"

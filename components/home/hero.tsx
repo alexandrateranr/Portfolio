@@ -103,7 +103,7 @@ const HeroSection = React.memo(() => {
             target: "_blank",
             rel: "noreferrer noopener",
           }}
-          href="/UXUIAlexandraTeran.pdf"
+          href="/UXUIAlexandraTeranResume.pdf"
         />
         <Button
           type={ButtonTypes.PRIMARY}
